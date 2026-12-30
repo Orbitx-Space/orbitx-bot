@@ -9,7 +9,7 @@
 ![dependencias](https://img.shields.io/badge/dependencias-0-success)
 ![módulos](https://img.shields.io/badge/ESM-only-f7df1e)
 
-[Documentación completa](./ORBITX-BOT-es.md) · [Panel de bots](https://ctrl.orbitxspace.com/bots?tab=docs) · [English](https://ctrl.orbitxspace.com/downloads/sdk/ORBITX-BOT-en.md)
+[Documentación completa](./ORBITX-BOT-es.md) · [Panel de bots](https://ctrl.orbitxspace.com/bots?tab=docs) · [English](./ORBITX-BOT-en.md)
 
 </div>
 
