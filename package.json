@@ -1,0 +1,11 @@
+{
+  "name": "orbitx-bot",
+  "version": "1.2.0",
+  "description": "The library to program Bot ORBITX bots for the ORBITX SOCIAL chat (ORBITX SPACE).",
+  "type": "module",
+  "main": "./orbitx-bot.mjs",
+  "exports": { ".": "./orbitx-bot.mjs" },
+  "engines": { "node": ">=18" },
+  "homepage": "https://ctrl.orbitxspace.com/bots?tab=docs",
+  "license": "UNLICENSED"
+}
