@@ -69,6 +69,9 @@ servidor. En tu computadora, ejecuta `npm install` una vez.
 En el servidor, la clave va en sus variables (o en un archivo `.env` que tu código lea). En tu
 computadora: `export ORBITX_BOT_KEY=oxb_...` (Linux/Mac) o `set ORBITX_BOT_KEY=oxb_...` (Windows).
 
+También se puede instalar directo desde GitHub (necesita `git` instalado):
+`npm install github:Orbitx-Space/orbitx-bot`.
+
 Sin npm también funciona: descarga `https://ctrl.orbitxspace.com/downloads/sdk/orbitx-bot.mjs`
 junto a tu código e impórtalo con `import { OrbitxBot } from './orbitx-bot.mjs'`.
 

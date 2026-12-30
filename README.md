@@ -38,6 +38,12 @@
 npm install
 ```
 
+O directo desde GitHub:
+
+```bash
+npm install github:Orbitx-Space/orbitx-bot
+```
+
 En los servidores Node.js de ORBITX SPACE el `npm install` corre solo al encender.
 
 ## 🚀 Inicio rápido
