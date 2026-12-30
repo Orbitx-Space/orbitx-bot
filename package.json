@@ -1,6 +1,6 @@
 {
   "name": "orbitx-bot",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "The library to program Bot ORBITX bots for the ORBITX SOCIAL chat (ORBITX SPACE).",
   "type": "module",
   "main": "./orbitx-bot.mjs",

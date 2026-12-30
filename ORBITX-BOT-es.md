@@ -1,7 +1,26 @@
 # Bot ORBITX — documentación completa
 
-> Versión de la librería: 1.2.0 · Sitio: https://ctrl.orbitxspace.com · Página: Bot ORBITX
+> Versión de la librería: 1.3.0 · Sitio: https://ctrl.orbitxspace.com · Página: Bot ORBITX
 > Puedes pasarle este archivo a cualquier IA (Claude, ChatGPT…) para que te ayude a programar tu bot.
+
+## Índice
+
+- [1. Qué es](#1-qué-es)
+- [2. Crear el bot y su clave](#2-crear-el-bot-y-su-clave)
+- [3. Instalar la librería (se descarga sola)](#3-instalar-la-librería-se-descarga-sola)
+- [4. Tu primer bot](#4-tu-primer-bot)
+- [5. Prefijos y comandos](#5-prefijos-y-comandos)
+- [6. Owners en tu código](#6-owners-en-tu-código)
+- [7. Botones](#7-botones)
+- [8. Grupos y modo admin](#8-grupos-y-modo-admin)
+- [9. Fotos, música, videos y documentos](#9-fotos-música-videos-y-documentos)
+- [10. Ajustes del bot (en la página Bot ORBITX)](#10-ajustes-del-bot-en-la-página-bot-orbitx)
+- [11. Lo que recibe tu bot](#11-lo-que-recibe-tu-bot)
+- [12. La API desde cualquier lenguaje (HTTP)](#12-la-api-desde-cualquier-lenguaje-http)
+- [13. Todos los métodos](#13-todos-los-métodos)
+- [14. Errores frecuentes](#14-errores-frecuentes)
+- [15. Límites y reglas](#15-límites-y-reglas)
+- [16. Novedades de las versiones 1.2.0 y 1.3.0](#16-novedades-de-las-versiones-120-y-130)
 
 ## 1. Qué es
 
@@ -87,6 +106,8 @@ Después toca **Probar en el chat** en Bot ORBITX y escríbele `/menu`.
 - Un comando con varios nombres: `bot.command(['play', 'musica', 'cancion'], handler)`.
 - Para reglas propias (por ejemplo un prefijo distinto en cada grupo) lee cada mensaje con
   `bot.on('message', handler)` o `bot.use(middleware)` y decide tú qué es un comando.
+- **El orden importa**: solo corre el primer manejador que coincida. Registra `bot.on('message')` al
+  final, o bloqueará a los que vengan después.
 - `bot.setCommands([{ command: 'menu', description: 'Ver el menú' }])` hace que el chat sugiera tus
   comandos cuando alguien escribe `/`.
 
@@ -384,11 +405,14 @@ Además, desde 1.2.0: `sendMessage`, `sendCode`, los envíos de archivos y `edit
 - Los avisos que tu bot no pide en un día se borran.
 - Si alguien ve tu clave, crea una nueva: la anterior deja de funcionar al momento.
 
-## 16. Novedades de la versión 1.2.0
+## 16. Novedades de las versiones 1.2.0 y 1.3.0
 
 ### Menú desplegable y estilos de botón (1.2.0)
 
-Como la lista de WhatsApp: un botón debajo del mensaje abre las opciones en secciones (cada una con su título, una línea debajo y una etiqueta corta). La opción elegida le llega a tu bot como un botón (bot.action). Hasta 10 secciones y 30 opciones. Además, un botón puede ir con color: { style: 'primary' } o { style: 'danger' }.
+Como la lista de WhatsApp: un botón debajo del mensaje abre las opciones en secciones (cada una con
+su título, una línea debajo y una etiqueta corta). La opción elegida le llega a tu bot como un botón
+(bot.action). Hasta 10 secciones y 30 opciones. Además, un botón puede ir con color: { style:
+'primary' } o { style: 'danger' }.
 
 ```js
 bot.command('play', (ctx) =>
@@ -412,7 +436,10 @@ bot.action(/^dl:/, (ctx) => ctx.reply('Elegiste ' + ctx.data));
 
 ### Stickers (1.2.0) y stickers con sonido (1.3.0)
 
-Tu bot hace stickers: le das una foto (PNG, JPG, WebP) o un GIF o WebP animado (hasta 10 segundos) y llega como sticker, igual que los de las personas; quien lo recibe puede guardarlo en sus stickers. Un video primero pásalo a GIF o WebP animado (por ejemplo con ffmpeg). Las fotos y stickers que te mandan los bajas como JPG o PNG con { format: 'jpeg' } o { format: 'png' } (se guardan como WebP).
+Tu bot hace stickers: le das una foto (PNG, JPG, WebP) o un GIF o WebP animado (hasta 10 segundos) y
+llega como sticker, igual que los de las personas; quien lo recibe puede guardarlo en sus stickers.
+Un video primero pásalo a GIF o WebP animado (por ejemplo con ffmpeg). Las fotos y stickers que te
+mandan los bajas como JPG o PNG con { format: 'jpeg' } o { format: 'png' } (se guardan como WebP).
 
 ```js
 bot.command('s', async (ctx) => {
@@ -423,7 +450,10 @@ bot.command('s', async (ctx) => {
 });
 ```
 
-**Stickers con sonido (1.3.0).** Como en WhatsApp: el sticker lleva un sonido que suena cuando lo tocan. Pasa `{ audio: { file, durationMs } }` (MP3, M4A, Ogg, WAV…, hasta 60 segundos y 3 MB); `durationMs` es cuánto dura, en milisegundos. Los stickers con sonido que te mandan traen `sticker.audio.durationMs`.
+**Stickers con sonido (1.3.0).** Como en WhatsApp: el sticker lleva un sonido que suena cuando lo
+tocan. Pasa `{ audio: { file, durationMs } }` (MP3, M4A, Ogg, WAV…, hasta 60 segundos y 3 MB);
+`durationMs` es cuánto dura, en milisegundos. Los stickers con sonido que te mandan traen
+`sticker.audio.durationMs`.
 
 ```js
 bot.command('ss', async (ctx) => {
@@ -435,7 +465,13 @@ bot.command('ss', async (ctx) => {
 
 ### Perfiles, fotos, mensajes borrados y solicitudes (1.2.0)
 
-getUser da el perfil público de una persona (nombre, @, descripción, verificado, amigos, seguidores, publicaciones) y getUserPhoto su foto. setChatPhoto cambia la foto del grupo (si el bot es admin); setMyProfile y setMyPhoto cambian el nombre, la descripción y la foto del bot. Con bot.on('deleted') sabes cuándo alguien borra un mensaje para todos (llega el número del mensaje y quién lo borró, nunca sus palabras: tu bot puede volver a mostrarlo si lo guardó). Con bot.on('join_request') te enteras de quién pide entrar a un grupo donde el bot es admin, y lo aceptas con ctx.approve() o lo rechazas con ctx.decline().
+getUser da el perfil público de una persona (nombre, @, descripción, verificado, amigos, seguidores,
+publicaciones) y getUserPhoto su foto. setChatPhoto cambia la foto del grupo (si el bot es admin);
+setMyProfile y setMyPhoto cambian el nombre, la descripción y la foto del bot. Con bot.on('deleted')
+sabes cuándo alguien borra un mensaje para todos (llega el número del mensaje y quién lo borró,
+nunca sus palabras: tu bot puede volver a mostrarlo si lo guardó). Con bot.on('join_request') te
+enteras de quién pide entrar a un grupo donde el bot es admin, y lo aceptas con ctx.approve() o lo
+rechazas con ctx.decline().
 
 ```js
 bot.command('perfil', async (ctx) => {
@@ -448,7 +484,11 @@ bot.command('perfil', async (ctx) => {
 
 // Antidelete: guarda lo que llega y muéstralo si lo borran
 const guardados = new Map();
-bot.on('message', (ctx) => guardados.set(ctx.chatId + ':' + ctx.message.seq, ctx.text));
+bot.use(async (ctx, next) => {
+  // bot.use ve todos los mensajes, también los comandos
+  if (ctx.is('message')) guardados.set(ctx.chatId + ':' + ctx.message.seq, ctx.text);
+  await next();
+});
 bot.on('deleted', (ctx) => {
   const texto = guardados.get(ctx.chatId + ':' + ctx.deleted.seq);
   if (texto) return ctx.reply(`@${ctx.from.handle} borró: ${texto}`);

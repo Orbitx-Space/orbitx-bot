@@ -16,7 +16,7 @@
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 
 /** The kinds of updates this library understands (getUpdates sends only these). */
 export const UPDATE_KINDS = ['message', 'callback', 'deleted', 'join_request'];
@@ -264,9 +264,26 @@ export class OrbitxBot {
    * 1.2.0 — a sticker from a picture (PNG, JPG, WebP) or an animated GIF/WebP (10 s at most).
    * Options: { replyTo, shape: 'original' | 'square' | 'rounded' | 'circle' | 'heart' | 'star' |
    * 'cloud', border: true }.
+   * 1.3.0 — with sound, like WhatsApp's: { audio: { file, durationMs } } (MP3, M4A, Ogg/Opus,
+   * WAV…, 60 s and 3 MB at most; it plays when the sticker is tapped), or { audioId } from
+   * uploadStickerAudio.
    */
-  sendSticker(chatId, file, options = {}) {
-    return this.upload('sendSticker', { chatId, ...options }, file);
+  async sendSticker(chatId, file, options = {}) {
+    const { audio, ...rest } = options;
+    if (audio) {
+      const { audioId } = await this.uploadStickerAudio(audio.file, {
+        durationMs: audio.durationMs,
+      });
+      rest.audioId = audioId;
+    }
+    return this.upload('sendSticker', { chatId, ...rest }, file);
+  }
+  /**
+   * 1.3.0 — uploads the sound of a sticker first: { durationMs } is how long it lasts (200 to
+   * 60 000). Answers { audioId, durationMs }; send it with sendSticker in the next 24 hours.
+   */
+  uploadStickerAudio(file, { durationMs }) {
+    return this.upload('uploadStickerAudio', { durationMs: Math.round(durationMs) }, file);
   }
   /** 1.2.0 — a person's public profile, by { userId } or { handle }. */
   getUser(who) {
@@ -502,7 +519,10 @@ export class OrbitxContext {
       ...rest,
     });
   }
-  /** 1.2.0 — answers with a sticker made from a picture or an animated GIF/WebP. */
+  /**
+   * 1.2.0 — answers with a sticker made from a picture or an animated GIF/WebP (1.3.0: with
+   * { audio: { file, durationMs } }, a sticker with sound).
+   */
   replySticker(file, options = {}) {
     return this.bot.sendSticker(this.chatId, file, options);
   }
